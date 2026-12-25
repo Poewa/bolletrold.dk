@@ -3,6 +3,9 @@ name: Docker Build & Push
 on:
   push:
     branches: [ "main", "master" ]
+  # Monthly rebuild so the image picks up nginx/Alpine security fixes
+  schedule:
+    - cron: "17 4 1 * *"
   workflow_dispatch:
 
 env:
